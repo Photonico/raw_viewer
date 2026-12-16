@@ -1,2 +1,3 @@
-# raw_viewer
-raw viewing for VSCode
+# raw viewer
+
+raw viewing extension for VSCode

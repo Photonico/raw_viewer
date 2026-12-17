@@ -1,0 +1,173 @@
+{
+  "name": "raw-viewer",
+  "displayName": "RAW Viewer",
+  "description": "Open photos at full resolution and inspect EXIF in the Secondary Side Bar.",
+  "publisher": "ConAntares",
+  "version": "0.1.2",
+  "license": "MIT",
+  "repository": "https://github.com/Photonico/raw_viewer",
+  "icon": "assets/logo.png",
+  "engines": {
+    "vscode": "^1.151.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "compile": "tsc --noEmit && node scripts/build.mjs",
+    "native": "cmake -S src/native -B dist/.cmake -DCMAKE_BUILD_TYPE=Release && cmake --build dist/.cmake --config Release --parallel 4",
+    "vscode:prepublish": "npm run compile && node -e \"for (const exe of ['raw_decoder','raw_copy']) require('fs').accessSync('dist/bin/'+exe+(process.platform==='win32'?'.exe':''))\"",
+    "build": "npm run native && npm run compile",
+    "package": "node scripts/package.mjs",
+    "test": "node --test test/navigation.test.cjs test/clipboard.test.cjs"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "rawViewer.photo",
+        "displayName": "RAW Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.{arw,cr2,cr3,nef,raf,dng,3fr,jpg,jpeg,png,webp,gif,bmp,ARW,CR2,CR3,NEF,RAF,DNG,3FR,JPG,JPEG,PNG,WEBP,GIF,BMP}"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "raw-viewer",
+          "title": "RAW Viewer",
+          "icon": "assets/activity.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "raw-metadata",
+          "title": "Photo Info",
+          "icon": "$(info)"
+        }
+      ]
+    },
+    "views": {
+      "raw-viewer": [
+        {
+          "id": "rawViewer.settings",
+          "name": "Settings"
+        }
+      ],
+      "raw-metadata": [
+        {
+          "id": "rawViewer.exif",
+          "name": "EXIF"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "rawViewer.toggleExif",
+        "title": "RAW Viewer: Toggle Automatic EXIF"
+      },
+      {
+        "command": "rawViewer.toggleFit",
+        "title": "RAW Viewer: Toggle Fit to Window"
+      },
+      {
+        "command": "rawViewer.preferences",
+        "title": "RAW Viewer: Open Settings"
+      },
+      {
+        "command": "rawViewer.copy",
+        "title": "RAW Viewer: Copy"
+      },
+      {
+        "command": "rawViewer.copyImage",
+        "title": "Copy Image"
+      },
+      {
+        "command": "rawViewer.copyFile",
+        "title": "Copy File"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+c",
+        "mac": "cmd+c",
+        "command": "rawViewer.copy",
+        "when": "activeCustomEditorId == 'rawViewer.photo' && editorAreaFocus && !inputFocus && !webviewFindWidgetFocused"
+      }
+    ],
+    "configuration": {
+      "title": "RAW Viewer",
+      "properties": {
+        "rawViewer.autoShowExif": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show EXIF in the Secondary Side Bar when a photo opens."
+        },
+        "rawViewer.fitToWindow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Fit photos to the editor when opened. Disable for actual size."
+        },
+        "rawViewer.separateRawFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Browse RAW files separately from other images. Turn off to page through all supported images together."
+        },
+        "rawViewer.confirmTrash": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Ask before moving the current photo to the Trash. Turn off to move it immediately when you press Delete."
+        },
+        "rawViewer.advanceAfterTrash": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the next photo after moving a file to the Trash, or the previous photo at the end of the folder."
+        }
+      }
+    },
+    "menus": {
+      "webview/context": [
+        {
+          "command": "rawViewer.copyImage",
+          "when": "webviewId == 'rawViewer.photo' && webviewSection == 'image'",
+          "group": "navigation"
+        },
+        {
+          "command": "rawViewer.copyFile",
+          "when": "webviewId == 'rawViewer.photo' && webviewSection == 'raw'",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rawViewer.copy",
+          "when": "activeCustomEditorId == 'rawViewer.photo'"
+        },
+        {
+          "command": "rawViewer.copyImage",
+          "when": "false"
+        },
+        {
+          "command": "rawViewer.copyFile",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "exifr": "^7.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.150.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  }
+}

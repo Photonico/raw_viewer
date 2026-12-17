@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const samples = require('../.raws/sources.json').samples;
 
 exports.run = async function () {
-  const extension = vscode.extensions.getExtension('ConAntares.raw-viewer');
+  const extension = vscode.extensions.getExtension('ConAntares.raw-photo-viewer');
   const { info, settings, page } = await extension.activate();
   const options = () => settings.getChildren().filter((item) => item.checkboxState !== undefined);
   assert.deepEqual(

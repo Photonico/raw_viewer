@@ -1,9 +1,9 @@
 {
-  "name": "raw-viewer",
-  "displayName": "RAW Viewer",
+  "name": "raw-photo-viewer",
+  "displayName": "RAW Photo Viewer",
   "description": "Open photos at full resolution and inspect EXIF in the Secondary Side Bar.",
   "publisher": "ConAntares",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "repository": "https://github.com/Photonico/raw_viewer",
   "icon": "assets/logo.png",
@@ -16,7 +16,7 @@
   "main": "./dist/extension.js",
   "scripts": {
     "compile": "tsc --noEmit && node scripts/build.mjs",
-    "native": "cmake -S src/native -B dist/.cmake -DCMAKE_BUILD_TYPE=Release && cmake --build dist/.cmake --config Release --parallel 4",
+    "native": "cmake -S source/native -B dist/.cmake -DCMAKE_BUILD_TYPE=Release && cmake --build dist/.cmake --config Release --parallel 4",
     "vscode:prepublish": "npm run compile && node -e \"for (const exe of ['raw_decoder','raw_copy']) require('fs').accessSync('dist/bin/'+exe+(process.platform==='win32'?'.exe':''))\"",
     "build": "npm run native && npm run compile",
     "package": "node scripts/package.mjs",

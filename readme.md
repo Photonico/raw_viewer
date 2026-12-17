@@ -1,6 +1,8 @@
-# RAW Viewer
+# RAW Photo Viewer
 
-Open a photo in VS Code to view it at full resolution. **Photo Info** in the Secondary Side Bar follows the active photo and displays available EXIF fields.
+Open camera RAW files, DNG, JPEG and PNG at full resolution in VS Code on macOS, Windows and Linux. **Photo Info** in the Secondary Side Bar follows the active photo and displays available EXIF fields.
+
+The Activity Bar and editor are labeled **RAW Viewer**.
 
 ## Sidebar settings
 

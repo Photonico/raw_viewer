@@ -43,7 +43,7 @@ function preview(section, write) {
     classList: { toggle() {} },
     getBoundingClientRect: () => ({ width: 400, height: 300, left: -100, top: -50 })
   };
-  runInNewContext(readFileSync('src/viewer.js', 'utf8'), ctx);
+  runInNewContext(readFileSync('source/viewer.js', 'utf8'), ctx);
   if (section === 'image') {
     ctx.show(image, image.naturalWidth, image.naturalHeight);
     handlers.wheel({ ctrlKey: true, deltaY: -1, preventDefault() {} });

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { buildSync } = require('esbuild');
 const bundle = buildSync({
-  entryPoints: ['src/navigation.ts'],
+  entryPoints: ['source/navigation.ts'],
   bundle: true,
   platform: 'node',
   external: ['vscode'],
@@ -130,7 +130,7 @@ test('Viewer handles zoom, fit, panning and paging', () => {
     scrollBy: (...x) => moves.push(x),
     acquireVsCodeApi: () => ({ postMessage: (m) => messages.push(m) })
   };
-  vm.runInNewContext(fs.readFileSync('src/viewer.js', 'utf8'), ctx);
+  vm.runInNewContext(fs.readFileSync('source/viewer.js', 'utf8'), ctx);
   ctx.show(element, 600, 400);
   const key = (k) => handlers.keydown({ key: k, preventDefault() {} });
   handlers.wheel({ ctrlKey: true, deltaY: -1, preventDefault() {} });

@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { copyFile, mkdir } from 'node:fs/promises';
 await build({
-  entryPoints: ['src/extension.ts'],
+  entryPoints: ['source/extension.ts'],
   bundle: true,
   platform: 'node',
   format: 'cjs',
@@ -13,4 +13,4 @@ await build({
 });
 await copyFile('node_modules/exifr/LICENSE', 'dist/exifr.LICENSE');
 await mkdir('dist/media', { recursive: true });
-await copyFile('src/viewer.js', 'dist/media/viewer.js');
+await copyFile('source/viewer.js', 'dist/media/viewer.js');
